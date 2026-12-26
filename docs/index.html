@@ -942,6 +942,7 @@ genmove b
     <div class="footer-links">
       <a href="https://github.com/117658czy/SpaceGo" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/117658czy/SpaceGo/blob/main/docs/技术文档/算法说明.md" target="_blank" rel="noopener"><span class="lang-zh">算法说明</span><span class="lang-en">Algorithm notes</span></a>
+      <a id="mirrorLink" href="https://117658czy.github.io/SpaceGo/" target="_blank" rel="noopener"><span class="lang-zh">备用镜像</span><span class="lang-en">Mirror</span></a>
       <a href="mailto:3040811677@qq.com">3040811677@qq.com</a>
     </div>
   </div>
@@ -954,6 +955,7 @@ genmove b
    2) 中英文切换（可被 ?lang=en 覆盖，并记住用户选择）
    3) 代码块复制
    4) 滚动进入动画
+   5) 备用镜像链接（按当前访问域名在 GitHub Pages 与自有服务器之间切换）
    ========================================================================== */
 (function () {
   'use strict';
@@ -1120,6 +1122,16 @@ genmove b
     toggle.addEventListener('click', function () {
       applyLang(html.getAttribute('data-lang') === 'zh' ? 'en' : 'zh');
     });
+  }
+
+  /* ---------- 2b. 备用镜像链接 ---------- */
+  // GitHub Pages 访问时指向自有服务器镜像；服务器访问时指回 GitHub Pages。
+  const mirrorLink = document.getElementById('mirrorLink');
+  if (mirrorLink) {
+    const isPages = /\.github\.io$/i.test(window.location.hostname);
+    mirrorLink.href = isPages ? 'http://198.23.187.148/' : 'https://117658czy.github.io/SpaceGo/';
+    mirrorLink.target = '_blank';
+    mirrorLink.rel = 'noopener';
   }
 
   /* ---------- 3. 代码复制 ---------- */
