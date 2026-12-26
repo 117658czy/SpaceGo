@@ -719,7 +719,7 @@ value   = Σ_e  w_e · value_e</code></pre>
             <tr>
               <td><span class="lang-zh">检查点大小</span><span class="lang-en">Checkpoint size</span></td>
               <td><code>≈ 237 MB</code></td>
-              <td><span class="lang-zh">单个 .pt，不随仓库分发</span><span class="lang-en">per .pt file; not distributed with the repo</span></td>
+              <td><span class="lang-zh">单个 .pt，已在 v1.0.0 Release 发布</span><span class="lang-en">per .pt file; published on the v1.0.0 Release</span></td>
             </tr>
             <tr>
               <td><span class="lang-zh">自对弈单局耗时</span><span class="lang-en">Self-play time per game</span></td>
@@ -860,8 +860,8 @@ genmove b
       </div>
 
       <p style="margin-top:18px" class="reveal">
-        <span class="lang-zh">对接 Sabaki / Lizzie：引擎路径填 <code>spacego.exe</code>，启动参数 <code>--gtp</code>（需要神经网络时追加 <code>--model=&lt;checkpoint&gt;.pt</code>）。模型约 237 MB，仓库不分发，可用 <code>spacego_train.exe</code> 自行训练。</span>
-        <span class="lang-en">For Sabaki / Lizzie: point the engine to <code>spacego.exe</code> with <code>--gtp</code> (add <code>--model=&lt;checkpoint&gt;.pt</code> for neural inference). Checkpoints are ~237 MB and not shipped; train your own with <code>spacego_train.exe</code>.</span>
+        <span class="lang-zh">对接 Sabaki / Lizzie：引擎路径填 <code>spacego.exe</code>，启动参数 <code>--gtp</code>（需要神经网络时追加 <code>--model=&lt;checkpoint&gt;.pt</code>）。模型约 237 MB，已作为 v1.0.0 Release 附件发布（<code>elo_best.pt</code> / <code>diploid_best.pt</code>），也可用 <code>spacego_train.exe</code> 自行训练。</span>
+        <span class="lang-en">For Sabaki / Lizzie: point the engine to <code>spacego.exe</code> with <code>--gtp</code> (add <code>--model=&lt;checkpoint&gt;.pt</code> for neural inference). Checkpoints are ~237 MB and are published on the v1.0.0 Release (<code>elo_best.pt</code> / <code>diploid_best.pt</code>); you can also train your own with <code>spacego_train.exe</code>.</span>
       </p>
     </div>
   </section>
@@ -894,9 +894,9 @@ genmove b
         <div class="card reveal">
           <h3><span class="lang-zh">长期 · 生态</span><span class="lang-en">Later · ecosystem</span></h3>
           <ul>
-            <li><span class="lang-zh">发布可下载的预训练检查点与基准对局</span><span class="lang-en">Publish downloadable checkpoints and benchmark games</span></li>
+            <li><span class="lang-zh">预训练检查点已发布（v1.0.0 Release），继续补齐基准对局</span><span class="lang-en">Pre-trained checkpoints are now published (v1.0.0 Release); benchmark games still to add</span></li>
             <li><span class="lang-zh">GUI 通过 GTP 子进程接入引擎</span><span class="lang-en">Wire the GUI to the engine via a GTP subprocess</span></li>
-            <li><span class="lang-zh">建立 CI（Windows / Linux 构建 + 单测 + GTP 冒烟）</span><span class="lang-en">Set up CI (Windows/Linux builds, unit tests, GTP smoke test)</span></li>
+            <li><span class="lang-zh">补齐 CI：文档一致性校验已上线，仍需构建 + 单测 + GTP 冒烟</span><span class="lang-en">Extend CI: the docs check is live; builds, unit tests and a GTP smoke test remain</span></li>
           </ul>
         </div>
       </div>
