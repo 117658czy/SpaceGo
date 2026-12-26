@@ -19,7 +19,7 @@ C++17 · CUDA · LibTorch · GTP · 约 5 万行自研代码
   <img src="https://117658czy.github.io/SpaceGo/assets/og-cover.png" alt="SpaceGo 维空弈 — 从零实现的围棋引擎：架构、两套自研算法与可核对的实测数据" width="820">
 </a>
 
-**中文** · [English](README.en.md) · [项目主页](https://117658czy.github.io/SpaceGo/)
+**中文** · [English](README.en.md) · [项目主页](https://117658czy.github.io/SpaceGo/) · [备用镜像](http://198.23.187.148/)
 
 [快速开始](#快速开始) · [核心算法](#核心算法与创新点) · [推理主链路](#推理主链路与模型文件) · [训练体系](#训练体系) · [实测数据](#实测数据与当前状态) · [路线图](#路线图与贡献方向)
 
