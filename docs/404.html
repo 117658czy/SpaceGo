@@ -2,6 +2,8 @@
 <!--
   404 页面：GitHub Pages 在路径不存在时会自动使用该文件。
   作用：把误入的访客接回主页，而不是留一个 GitHub 默认 404。
+  说明：同一份文件同时用于 GitHub Pages（子路径 /SpaceGo/）与自有服务器（根路径 /），
+       因此主页地址由脚本按当前路径动态判断，避免在服务器上跳到不存在的 /SpaceGo/。
 -->
 <html lang="zh-CN">
 <head>
@@ -9,7 +11,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 · SpaceGo 维空弈</title>
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="3; url=/SpaceGo/">
+  <script>
+    // 按部署位置动态判断主页路径：GitHub Pages 为 /SpaceGo/，独立服务器为 /
+    (function () {
+      var home = window.location.pathname.indexOf('/SpaceGo/') === 0 ? '/SpaceGo/' : '/';
+      window.__spacegoHome = home;
+      window.setTimeout(function () { window.location.replace(home); }, 3000);
+    })();
+  </script>
   <style>
     :root {
       --bg: #0a0f0d;
@@ -59,7 +68,11 @@
     <div class="code">404</div>
     <h1>这个交叉点没有棋子</h1>
     <p>页面不存在，3 秒后自动回到项目主页。<br>Page not found — redirecting to the project home in 3 seconds.</p>
-    <a href="/SpaceGo/">返回主页 / Back to home</a>
+    <a id="homeLink" href="/">返回主页 / Back to home</a>
   </div>
+  <script>
+    // 让“返回主页”链接与自动跳转使用同一个主页地址
+    document.getElementById('homeLink').href = window.__spacegoHome || '/';
+  </script>
 </body>
 </html>
