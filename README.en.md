@@ -21,7 +21,7 @@ C++17 · CUDA · LibTorch · GTP · ~50k lines of hand-written code
 
 [Quick start](#quick-start) · [Algorithms](#core-algorithms-and-innovations) · [Inference path](#inference-path-and-model-files) · [Training](#training-system) · [Benchmarks](#measured-results-and-current-status) · [Roadmap](#roadmap-and-contribution-areas)
 
-[中文文档](README.md)
+[中文文档](README.md) · [Mirror (HTTP)](http://198.23.187.148/)
 
 </div>
 
