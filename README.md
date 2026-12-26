@@ -148,8 +148,16 @@ src/decision/engine/go_engine.cpp
   - `training_output_fresh/elo_gated/checkpoints/elo_best.pt`（ELO 门控训练最佳检查点）
   - `training_output/diploid/checkpoints/diploid_best.pt`（二倍体竞争最佳检查点）
   - `training_output_*/..._best.pt`（无监督自强化最佳检查点）
-- **未随仓库分发**：单个检查点约 237 MB，超过 GitHub 普通文件限制。请自行训练，
-  或将发布版模型放到 HuggingFace / Release 附件后通过 `--model=` 加载。
+- **已发布到 v1.0.0 Release**（单个约 237 MB，超过仓库普通文件限制，因此作为 Release 附件分发）：
+
+  | 文件 | 来源 | 大小 | SHA-256 |
+  |------|------|------|---------|
+  | [elo_best.pt](https://github.com/117658czy/SpaceGo/releases/download/v1.0.0/elo_best.pt) | `training_output_fresh/elo_gated/`（ELO 门控训练最佳） | 248,238,204 字节 | `9e2575e6c2688cc77a1d2f12b922d589bcf462a696f543fea49d18b62dd60ecf` |
+  | [diploid_best.pt](https://github.com/117658czy/SpaceGo/releases/download/v1.0.0/diploid_best.pt) | `training_output/diploid/`（二倍体竞争最佳） | 248,240,072 字节 | `a5211cbab5d8cf11612d513649c465f9d234031b6a3f30029bd0fcd1a04e84e9` |
+
+  下载后用 `--model=<文件>.pt` 加载；两者的许可证与仓库一致（AGPL-3.0）。
+  训练过程使用 KataGo 作为教师与评估标尺（KataGo 的模型与数据另有其许可证），
+  发布权重仅供学习研究，使用前请自行评估合规性。
 - **无模型时**：引擎自动回退到“规则搜索 + 启发式评估”，神经网络不参与；这不是完整棋力。
 - **模型放置说明**：[models/README.txt](models/README.txt)。
 
@@ -343,7 +351,7 @@ src/                  与 include/ 对应的实现（含 CUDA 内核）
 GUI/                  独立 Win32 + GDI+ 图形界面
 tests/                GoogleTest 单元测试（可选）
 docs/                 技术文档与算法设计资料
-models/               模型放置说明（权重不随仓库分发）
+models/               模型放置说明（权重已作为 v1.0.0 Release 附件发布）
 ```
 
 > `network/algorithms` 是历史命名，实际承载 HMGS-DP 搜索算法核心，与网络通信无关。
@@ -411,9 +419,9 @@ models/               模型放置说明（权重不随仓库分发）
 
 **长期（生态）**
 
-9. 发布可下载的预训练检查点与基准对局。
+9. 已发布预训练检查点（见 v1.0.0 Release 附件），继续补充基准对局。
 10. GUI 通过 GTP 子进程接入引擎。
-11. 建立 CI（Windows / Linux 构建 + 单元测试 + GTP 冒烟测试）。
+11. 补齐 CI：文档一致性校验已上线，仍需 Windows / Linux 构建 + 单元测试 + GTP 冒烟测试。
 
 **Good first issues**：文档纠错、GTP 命令补全、单元测试、基准脚本、英文文档翻译。
 
