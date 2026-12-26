@@ -152,9 +152,17 @@ src/decision/engine/go_engine.cpp
   - `training_output_fresh/elo_gated/checkpoints/elo_best.pt` (best ELO-gated checkpoint)
   - `training_output/diploid/checkpoints/diploid_best.pt` (best diploid checkpoint)
   - `training_output_*/..._best.pt` (best unsupervised self-reinforcement checkpoints)
-- **Not distributed with the repository:** a single checkpoint is ~237 MB, above GitHub's normal file
-  limit. Train your own, or host a release checkpoint on Hugging Face / a GitHub Release and load it
-  with `--model=`.
+- **Published on the v1.0.0 Release** (each ~237 MB, above the repository's normal file limit, so
+  distributed as release assets):
+
+  | File | Origin | Size | SHA-256 |
+  |------|--------|------|---------|
+  | [elo_best.pt](https://github.com/117658czy/SpaceGo/releases/download/v1.0.0/elo_best.pt) | `training_output_fresh/elo_gated/` (best ELO-gated checkpoint) | 248,238,204 bytes | `9e2575e6c2688cc77a1d2f12b922d589bcf462a696f543fea49d18b62dd60ecf` |
+  | [diploid_best.pt](https://github.com/117658czy/SpaceGo/releases/download/v1.0.0/diploid_best.pt) | `training_output/diploid/` (best diploid checkpoint) | 248,240,072 bytes | `a5211cbab5d8cf11612d513649c465f9d234031b6a3f30029bd0fcd1a04e84e9` |
+
+  Load either file with `--model=<file>.pt`. Both checkpoints are licensed under AGPL-3.0, like the
+  repository. Training used KataGo as teacher and evaluation yardstick (KataGo models and data carry
+  their own licenses); the released weights are for study and research — assess compliance before use.
 - **Without a model:** the engine falls back to rule-based search with heuristic evaluation and the
   neural network is not involved. This is not full playing strength.
 - **Where to put models:** [models/README.txt](models/README.txt).
@@ -364,7 +372,7 @@ src/                  implementations matching include/, including CUDA kernels
 GUI/                  standalone Win32 + GDI+ graphical interface
 tests/                GoogleTest unit tests (optional)
 docs/                 technical documents and algorithm design notes (Chinese)
-models/               model placement instructions (weights are not distributed)
+models/               model placement instructions (weights are published on the v1.0.0 Release)
 ```
 
 > `network/algorithms` is a historical name: it holds the HMGS-DP search core and has nothing to do with
@@ -433,9 +441,9 @@ unmeasured "industrial strength".
 
 **Long term (ecosystem)**
 
-9. Publish downloadable pre-trained checkpoints and benchmark games.
+9. Pre-trained checkpoints are now published (see the v1.0.0 Release assets); benchmark games still to add.
 10. Wire the GUI to the engine through a GTP subprocess.
-11. Set up CI (Windows / Linux builds + unit tests + a GTP smoke test).
+11. Extend CI: the docs consistency check is live; Windows / Linux builds, unit tests and a GTP smoke test remain.
 
 **Good first issues:** documentation fixes, GTP command completion, unit tests, benchmark scripts,
 English documentation.
